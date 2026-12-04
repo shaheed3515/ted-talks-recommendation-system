@@ -24,6 +24,9 @@ data/raw/*.csv
 data/processed/*.csv
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+!data/processed/app_catalog.csv
 models/*.pkl
 models/*.npz
 !models/.gitkeep
+!models/tfidf_matrix.npz
+!models/user_item_matrix.npz
