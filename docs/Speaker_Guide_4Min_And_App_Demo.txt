@@ -1,0 +1,147 @@
+============================================================
+PERSONALIZED TED TALKS RECOMMENDATION SYSTEM USING ML
+4-MINUTE PRESENTATION & APP DEMO SCRIPT
+Infosys Springboard Internship | Shaheed Shaik
+============================================================
+
+TIMING PLAN: ~30 seconds per slide (Total ~4:00 min) + ~90 sec Live Demo
+TIP: Hold your phone just below camera eye-level and pause 1 sec between slides.
+
+------------------------------------------------------------
+SLIDE 1 | TITLE SLIDE  [0:00 - 0:20]
+------------------------------------------------------------
+ON SCREEN: Infosys Springboard heading, Project Title, 4 KPI stats
+SPEAK:
+"Good morning everyone. I am Shaheed Shaik, presenting my Infosys
+Springboard internship project: Personalized TED Talks Recommendation
+System Using Machine Learning — a hybrid recommendation engine and
+interactive web application. It indexes 2,550 TED talks across 416
+topic tags, keeps 96% thumbnail coverage, and achieves 41.56% Precision@5
+using hybrid ranking."
+
+------------------------------------------------------------
+SLIDE 2 | PROBLEM & SOLUTION  [0:20 - 0:55]
+------------------------------------------------------------
+ON SCREEN: Left (Challenge) | Right (Hybrid Solution)
+SPEAK:
+"Looking at the problem: static video archives create discovery
+friction. With 2,550 talks across 416 topics, users hit choice overload.
+Exact keyword search also misses semantic intent — searching 'staying
+resilient' won't match talks tagged 'grit'. On top of that, interaction
+data is 99.30% sparse, so pure collaborative filtering struggles on
+cold-start topics, and static lists lack mood, duration, or watchlist
+curation.
+
+My solution blends TF-IDF content similarity with TruncatedSVD latent
+user factors, adds a 5,000-feature semantic search fallback, groups 416
+tags into 8 categories, and offers mood filters and watchlist folders."
+
+------------------------------------------------------------
+SLIDE 3 | APPLICATION CAPABILITIES & UI  [0:55 - 1:30]
+------------------------------------------------------------
+ON SCREEN: 4 Feature Pills + Live Home & Categories Screenshots
+SPEAK:
+"Here is the live application. Across the top, it uses a clean 4-tab
+layout: Home, Recommended, Categories, and Watchlist Folders.
+
+On the left Home screen, users can search by talk title, speaker, or
+free-text query, click quick-pick topics, or press Surprise Me. Each
+query shows a Spotlight card followed by 16:9 recommendation cards with
+match percentages. On the right, the Categories tab groups all 416 tags
+under 8 broad domains and ranks talks by multi-topic overlap."
+
+------------------------------------------------------------
+SLIDE 4 | SYSTEM ARCHITECTURE  [1:30 - 2:05]
+------------------------------------------------------------
+ON SCREEN: 4-Layer Architecture Diagram + 3 Right Cards
+SPEAK:
+"Under the hood, the system follows a 4-tier architecture built for low
+cloud memory usage. Layer 1 stores a slim 5.84 MB catalog CSV with
+compressed .npz sparse CSR matrices instead of heavy pickle blobs.
+Layer 2 caches the 2,550 x 5,000 TF-IDF matrix and TruncatedSVD (k=20)
+once via @st.cache_resource, keeping queries under 50 milliseconds.
+Layer 3 blends content and collaborative scores with alpha and applies
+mood and duration filters. Layer 4 renders XSS-safe 16:9 cards in
+Streamlit."
+
+------------------------------------------------------------
+SLIDE 5 | END-TO-END FLOW  [2:05 - 2:35]
+------------------------------------------------------------
+ON SCREEN: 5-Stage Pipeline Diagram + 3 Runtime Paths
+SPEAK:
+"At runtime, every request flows through 5 stages covering three query
+paths. Path A matches an existing talk directly. Path B handles unseen
+phrases like 'climate policy innovation' by transforming them into the
+5,000-term TF-IDF vector space. Path C routes category and multi-tag
+selections. Candidates then pass through hybrid alpha score fusion,
+mood and duration filtering, and card rendering with watchlist saving."
+
+------------------------------------------------------------
+SLIDE 6 | TECH STACK & TOOLS  [2:35 - 3:00]
+------------------------------------------------------------
+ON SCREEN: 6 Technology Cards
+SPEAK:
+"For the tech stack: the UI runs on Streamlit 1.45+ with custom HTML and
+CSS; NLP and ML use Scikit-Learn (TfidfVectorizer, cosine similarity,
+TruncatedSVD) and NLTK; sparse data uses Pandas, NumPy, and SciPy;
+charts and this deck use Matplotlib, Seaborn, and python-pptx; QA runs
+on Python unittest; and deployment uses GitHub and Streamlit Community
+Cloud via a lean 8-package requirements.txt."
+
+------------------------------------------------------------
+SLIDE 7 | EVALUATION & QA  [3:00 - 3:35]
+------------------------------------------------------------
+ON SCREEN: Bar Chart, Radar Chart, Benchmark Table, QA Box (14/14)
+SPEAK:
+"Evaluating across 257 test queries, Random and pure Collaborative SVD
+baselines reach only 3.89% Precision@5. Pure Content reaches 42.96%
+Precision@5 but lowers catalog coverage to 49.14%. The Hybrid Blend at
+alpha 0.70 achieves 41.56% Precision@5 — a 10.7x lift over baseline —
+while boosting coverage by +8.43 points to 57.57% and keeping high
+diversity (0.8925 ILD). Alongside benchmarks, all 14 unit tests pass."
+
+------------------------------------------------------------
+SLIDE 8 | DEPLOYMENT & CONCLUSION  [3:35 - 4:00]
+------------------------------------------------------------
+ON SCREEN: Cloud Setup, Outcomes, Future Roadmap, Conclusion Banner
+SPEAK:
+"Finally, the project is synced across personal and mentor GitHub
+repositories and packaged for Streamlit Community Cloud. Future plans
+include Sentence-BERT + FAISS dense embeddings, cloud database watchlists,
+and multilingual transcript search. Now I will switch to the live web app
+to demonstrate it in action."
+
+============================================================
+LIVE APP DEMO WALKTHROUGH (~90 SECONDS)
+Run locally if needed: .venv/bin/streamlit run app.py
+============================================================
+
+STEP 1 | HOME & SPOTLIGHT (20 sec)
+- ACTION: Point to header ("2,550 Talks | 416 Topics") & default Featured Talk
+          ("Do schools kill creativity?").
+- SAY: "Every query begins with a Spotlight card showing speaker, views,
+  duration, and topic tags, followed by 16:9 recommendations below."
+
+STEP 2 | SEMANTIC SEARCH & ALPHA SLIDER (25 sec)
+- ACTION: Type "how AI shapes our future" in search bar -> press Enter.
+          Then move sidebar "Topic vs. Audience Mix" slider from 0.70 to 0.30.
+- SAY: "Even though that exact phrase isn't a talk title, the TF-IDF
+  fallback finds matching talks, and the alpha slider balances topic
+  match vs. audience favorites in real time."
+
+STEP 3 | MOOD & DURATION FILTERS (15 sec)
+- ACTION: Sidebar -> Audience mood = "Inspiring" | Talk duration = "< 10 min".
+- SAY: "Users can instantly filter talks by dominant crowd mood and exact
+  time budget."
+
+STEP 4 | CATEGORIES & 416-TOPIC EXPLORER (15 sec)
+- ACTION: Click "Categories" tab -> click "Technology & Future".
+- SAY: "All 416 TED topics are organized into 8 broad categories, ranking
+  results by multi-topic overlap."
+
+STEP 5 | WATCHLIST FOLDERS & CSV EXPORT (15 sec)
+- ACTION: Click "+ Save Talk" -> switch to "Watchlist Folders" tab -> point to
+          Download CSV button.
+- SAY: "Users can organize saved talks into custom folders and export them
+  as a CSV file with one click. Thank you!"
+============================================================
